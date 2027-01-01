@@ -42,6 +42,8 @@ if ! xcodebuild \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY= \
+  PROVISIONING_PROFILE_SPECIFIER= \
+  DEVELOPMENT_TEAM= \
   build 2>&1 | tee "$LOG"; then
   echo "错误：xcodebuild 失败，完整日志在 $LOG，把它发回排查。" >&2
   exit 1
