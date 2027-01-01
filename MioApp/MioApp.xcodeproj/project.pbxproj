@@ -1,0 +1,444 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA000000000000000000000E /* MioApp/MioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* MioApp/MioApp.swift */; };
+		AA000000000000000000000F /* MioApp/ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* MioApp/ContentView.swift */; };
+		AA0000000000000000000010 /* MioApp/VPNManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* MioApp/VPNManager.swift */; };
+		AA0000000000000000000011 /* PacketTunnel/PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* PacketTunnel/PacketTunnelProvider.swift */; };
+		AA0000000000000000000012 /* System/Library/Frameworks/NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000B /* System/Library/Frameworks/NetworkExtension.framework */; };
+		AA0000000000000000000013 /* System/Library/Frameworks/NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000B /* System/Library/Frameworks/NetworkExtension.framework */; };
+		AA0000000000000000000014 /* Frameworks/MioCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* Frameworks/MioCore.xcframework */; };
+		AA0000000000000000000015 /* Frameworks/HevSocks5Tunnel.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000A /* Frameworks/HevSocks5Tunnel.xcframework */; };
+		AA0000000000000000000016 /* PacketTunnel.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000D /* PacketTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA0000000000000000000032 /* Shared/MioConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000031 /* Shared/MioConfig.swift */; };
+		AA0000000000000000000033 /* Shared/MioConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000031 /* Shared/MioConfig.swift */; };
+		AA0000000000000000000036 /* libresolv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000035 /* libresolv.tbd */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA0000000000000000000030 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000001E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA000000000000000000001D;
+			remoteInfo = PacketTunnel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AA0000000000000000000022 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AA0000000000000000000016 /* PacketTunnel.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		AA0000000000000000000001 /* MioApp/MioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MioApp/MioApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* MioApp/ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MioApp/ContentView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000003 /* MioApp/VPNManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MioApp/VPNManager.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* MioApp/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = MioApp/Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* MioApp/MioApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MioApp/MioApp.entitlements; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* PacketTunnel/PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnel/PacketTunnelProvider.swift; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* PacketTunnel/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PacketTunnel/Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* PacketTunnel/PacketTunnel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PacketTunnel/PacketTunnel.entitlements; sourceTree = "<group>"; };
+		AA0000000000000000000009 /* MioCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MioCore.xcframework; path = Frameworks/MioCore.xcframework; sourceTree = SOURCE_ROOT; };
+		AA000000000000000000000A /* HevSocks5Tunnel.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = HevSocks5Tunnel.xcframework; path = Frameworks/HevSocks5Tunnel.xcframework; sourceTree = SOURCE_ROOT; };
+		AA000000000000000000000B /* System/Library/Frameworks/NetworkExtension.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = System/Library/Frameworks/NetworkExtension.framework; sourceTree = SDKROOT; };
+		AA000000000000000000000C /* MioApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MioApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000000000000000000000D /* PacketTunnel.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PacketTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000031 /* Shared/MioConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/MioConfig.swift; sourceTree = "<group>"; };
+		AA0000000000000000000035 /* libresolv.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libresolv.tbd; path = usr/lib/libresolv.tbd; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA0000000000000000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000012 /* System/Library/Frameworks/NetworkExtension.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000013 /* System/Library/Frameworks/NetworkExtension.framework in Frameworks */,
+				AA0000000000000000000014 /* Frameworks/MioCore.xcframework in Frameworks */,
+				AA0000000000000000000015 /* Frameworks/HevSocks5Tunnel.xcframework in Frameworks */,
+				AA0000000000000000000036 /* libresolv.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000000000000017 = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000018 /* MioApp */,
+				AA0000000000000000000019 /* PacketTunnel */,
+				AA0000000000000000000034 /* Shared */,
+				AA000000000000000000001A /* Frameworks */,
+				AA000000000000000000001B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000018 /* MioApp */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000001 /* MioApp/MioApp.swift */,
+				AA0000000000000000000002 /* MioApp/ContentView.swift */,
+				AA0000000000000000000003 /* MioApp/VPNManager.swift */,
+				AA0000000000000000000004 /* MioApp/Info.plist */,
+				AA0000000000000000000005 /* MioApp/MioApp.entitlements */,
+			);
+			name = MioApp;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000019 /* PacketTunnel */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000006 /* PacketTunnel/PacketTunnelProvider.swift */,
+				AA0000000000000000000007 /* PacketTunnel/Info.plist */,
+				AA0000000000000000000008 /* PacketTunnel/PacketTunnel.entitlements */,
+			);
+			name = PacketTunnel;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000001A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000000B /* System/Library/Frameworks/NetworkExtension.framework */,
+				AA0000000000000000000035 /* libresolv.tbd */,
+				AA0000000000000000000009 /* Frameworks/MioCore.xcframework */,
+				AA000000000000000000000A /* Frameworks/HevSocks5Tunnel.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000001B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000000C /* MioApp.app */,
+				AA000000000000000000000D /* PacketTunnel.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000034 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000031 /* Shared/MioConfig.swift */,
+			);
+			name = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA000000000000000000001C /* MioApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000002D /* Build configuration list for PBXNativeTarget "MioApp" */;
+			buildPhases = (
+				AA000000000000000000001F /* Sources */,
+				AA0000000000000000000020 /* Frameworks */,
+				AA0000000000000000000021 /* Resources */,
+				AA0000000000000000000022 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA000000000000000000002F /* PBXTargetDependency */,
+			);
+			name = MioApp;
+			productName = MioApp;
+			productReference = AA000000000000000000000C /* MioApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA000000000000000000001D /* PacketTunnel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000002E /* Build configuration list for PBXNativeTarget "PacketTunnel" */;
+			buildPhases = (
+				AA0000000000000000000023 /* Sources */,
+				AA0000000000000000000024 /* Frameworks */,
+				AA0000000000000000000025 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PacketTunnel;
+			productName = PacketTunnel;
+			productReference = AA000000000000000000000D /* PacketTunnel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA000000000000000000001E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AA000000000000000000001C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					AA000000000000000000001D = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = AA000000000000000000002C /* Build configuration list for PBXProject "MioApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA0000000000000000000017;
+			productRefGroup = AA000000000000000000001B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA000000000000000000001C /* MioApp */,
+				AA000000000000000000001D /* PacketTunnel */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000000000000000000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000025 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA000000000000000000001F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000000E /* MioApp/MioApp.swift in Sources */,
+				AA000000000000000000000F /* MioApp/ContentView.swift in Sources */,
+				AA0000000000000000000010 /* MioApp/VPNManager.swift in Sources */,
+				AA0000000000000000000032 /* Shared/MioConfig.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000011 /* PacketTunnel/PacketTunnelProvider.swift in Sources */,
+				AA0000000000000000000033 /* Shared/MioConfig.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA000000000000000000002F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA000000000000000000001D /* PacketTunnel */;
+			targetProxy = AA0000000000000000000030 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000000000000026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AA0000000000000000000028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MioApp/MioApp.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 3ZHW24T34G;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MioApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.proxyapp.asd;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "po-test";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA0000000000000000000029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MioApp/MioApp.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 3ZHW24T34G;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MioApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.proxyapp.asd;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "po-test";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AA000000000000000000002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PacketTunnel/PacketTunnel.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 3ZHW24T34G;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PacketTunnel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.proxyapp.asd.PacketTunnel;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "po-test-PacketTunnel";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA000000000000000000002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PacketTunnel/PacketTunnel.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 3ZHW24T34G;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PacketTunnel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.proxyapp.asd.PacketTunnel;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "po-test-PacketTunnel";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA000000000000000000002C /* Build configuration list for PBXProject "MioApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000026 /* Debug */,
+				AA0000000000000000000027 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000002D /* Build configuration list for PBXNativeTarget "MioApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000028 /* Debug */,
+				AA0000000000000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000002E /* Build configuration list for PBXNativeTarget "PacketTunnel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000002A /* Debug */,
+				AA000000000000000000002B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA000000000000000000001E /* Project object */;
+}

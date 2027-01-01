@@ -1,0 +1,17 @@
+# 构建产物
+build/
+DerivedData/
+*.ipa
+
+# Xcode 个人状态
+xcuserdata/
+*.xcuserstate
+
+# 本地构建生成的核心（build-core.sh 生成，不入库）
+MioApp/Frameworks/MioCore.xcframework/
+
+# 上游 mio 源码（build-core.sh 克隆 v2.4.4，不入库）
+MioApp/core/mio-src/
+
+# macOS
+.DS_Store
