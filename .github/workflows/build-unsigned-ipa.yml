@@ -1,0 +1,86 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+    branches:
+      - main
+      - 'ci/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Build MioApp-unsigned.ipa
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode and SDK versions
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+          check-latest: true
+          cache: false
+
+      - name: Verify Go version
+        run: go version
+
+      - name: Build MioCore and Unsigned IPA
+        env:
+          GOTOOLCHAIN: auto
+        run: |
+          chmod +x MioApp/build-core.sh MioApp/build-unsigned-ipa.sh
+          bash MioApp/build-unsigned-ipa.sh
+
+      - name: Verify IPA contents
+        run: |
+          ls -lh MioApp/MioApp-unsigned.ipa
+          unzip -l MioApp/MioApp-unsigned.ipa
+          TMP_VERIFY=$(mktemp -d)
+          unzip -q MioApp/MioApp-unsigned.ipa -d "$TMP_VERIFY"
+          echo "=== MioApp.app entitlements ==="
+          codesign -d --entitlements :- "$TMP_VERIFY/Payload/MioApp.app"
+          echo "=== PacketTunnel.appex entitlements ==="
+          codesign -d --entitlements :- "$TMP_VERIFY/Payload/MioApp.app/PlugIns/PacketTunnel.appex"
+          rm -rf "$TMP_VERIFY"
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MioApp-unsigned-ipa
+          path: MioApp/MioApp-unsigned.ipa
+          retention-days: 30
+
+      - name: Publish unsigned IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v2.4.4-unsigned"
+          SHA256=$(shasum -a 256 MioApp/MioApp-unsigned.ipa | awk '{print $1}')
+          NOTES=$(printf 'Unsigned iOS IPA built on GitHub Actions (`macos-15`) with `github.com/orgmio/mio/v2 v2.4.4` and `HevSocks5Tunnel`.\n\n- Commit: `%s`\n- SHA-256: `%s`\n- Minimum iOS: 16.0\n- Signing note: Keep NetworkExtension entitlements (`packet-tunnel-provider` and `allow-vpn`) for both `MioApp` and `PacketTunnel.appex`.\n' "$GITHUB_SHA" "$SHA256")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" MioApp/MioApp-unsigned.ipa --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" MioApp/MioApp-unsigned.ipa \
+              --target "$GITHUB_SHA" \
+              --title "MioApp v2.4.4 (Unsigned IPA)" \
+              --notes "$NOTES"
+          fi
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: MioApp/build/xcodebuild-unsigned.log
+          if-no-files-found: ignore
