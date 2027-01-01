@@ -45,6 +45,13 @@ jobs:
         run: |
           ls -lh MioApp/MioApp-unsigned.ipa
           unzip -l MioApp/MioApp-unsigned.ipa
+          TMP_VERIFY=$(mktemp -d)
+          unzip -q MioApp/MioApp-unsigned.ipa -d "$TMP_VERIFY"
+          echo "=== MioApp.app entitlements ==="
+          codesign -d --entitlements :- "$TMP_VERIFY/Payload/MioApp.app"
+          echo "=== PacketTunnel.appex entitlements ==="
+          codesign -d --entitlements :- "$TMP_VERIFY/Payload/MioApp.app/PlugIns/PacketTunnel.appex"
+          rm -rf "$TMP_VERIFY"
 
       - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4

@@ -68,6 +68,18 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/Payload"
 ditto "$APP" "$STAGE/Payload/MioApp.app"
+
+# Ad-hoc 写入 entitlements（不需要 Apple 证书/描述文件），
+# 让签名工具（Sideloadly/SideStore/ESign/Feather 等）和 TrollStore 能识别并保留
+# NetworkExtension（packet-tunnel-provider + allow-vpn）权限。
+echo "==> Ad-hoc 嵌入 NetworkExtension entitlements"
+codesign --force --sign - --timestamp=none --generate-entitlement-der \
+  --entitlements PacketTunnel/PacketTunnel.entitlements \
+  "$STAGE/Payload/MioApp.app/PlugIns/PacketTunnel.appex"
+codesign --force --sign - --timestamp=none --generate-entitlement-der \
+  --entitlements MioApp/MioApp.entitlements \
+  "$STAGE/Payload/MioApp.app"
+
 rm -f "$IPA"
 ditto -c -k --keepParent "$STAGE/Payload" "$IPA"
 
