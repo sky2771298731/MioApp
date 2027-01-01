@@ -53,6 +53,23 @@ jobs:
           path: MioApp/MioApp-unsigned.ipa
           retention-days: 30
 
+      - name: Publish unsigned IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v2.4.4-unsigned"
+          SHA256=$(shasum -a 256 MioApp/MioApp-unsigned.ipa | awk '{print $1}')
+          NOTES=$(printf 'Unsigned iOS IPA built on GitHub Actions (`macos-15`) with `github.com/orgmio/mio/v2 v2.4.4` and `HevSocks5Tunnel`.\n\n- Commit: `%s`\n- SHA-256: `%s`\n- Minimum iOS: 16.0\n- Signing note: Keep NetworkExtension entitlements (`packet-tunnel-provider` and `allow-vpn`) for both `MioApp` and `PacketTunnel.appex`.\n' "$GITHUB_SHA" "$SHA256")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" MioApp/MioApp-unsigned.ipa --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" MioApp/MioApp-unsigned.ipa \
+              --target "$GITHUB_SHA" \
+              --title "MioApp v2.4.4 (Unsigned IPA)" \
+              --notes "$NOTES"
+          fi
+
       - name: Upload build log on failure
         if: failure()
         uses: actions/upload-artifact@v4
